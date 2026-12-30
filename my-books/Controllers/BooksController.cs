@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -16,8 +15,8 @@ namespace my_books.Controllers
     [ApiController]
     public class BooksController : ControllerBase
     {
-        public BooksService _booksService;
-        public BooksController(BooksService booksService)
+        public readonly IBooksService _booksService;
+        public BooksController(IBooksService booksService)
         {
             _booksService = booksService;
         }

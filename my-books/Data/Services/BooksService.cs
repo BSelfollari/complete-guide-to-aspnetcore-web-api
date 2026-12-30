@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace my_books.Data.Services
 {
-    public class BooksService
+    public class BooksService : IBooksService
     {
         private AppDbContext _context;
         public BooksService(AppDbContext context)
