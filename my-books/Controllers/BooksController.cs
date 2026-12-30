@@ -82,6 +82,10 @@ namespace my_books.Controllers
             {
                 return BadRequest("Please provide the updated book information.");
             }
+            if (book.IsRead && (!book.DateRead.HasValue || !book.Rate.HasValue))
+            {
+                return BadRequest("DateRead and Rate are required when the book is marked as read.");
+            }
             var matchingBooks = _booksService.SearchBooksByTitle(title)
                 .Where(n => n.Title == title)
                 .ToList();
