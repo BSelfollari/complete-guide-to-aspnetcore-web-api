@@ -45,7 +45,7 @@ namespace my_books
             services.AddDbContext<AppDbContext>(options => options.UseSqlServer(ConnectionString));
 
             //Configure the Services
-            services.AddTransient<BooksService>();
+            services.AddTransient<IBooksService, BooksService>();
             services.AddTransient<AuthorsService>();
             services.AddTransient<PublishersService>();
             services.AddTransient<LogsService>();
